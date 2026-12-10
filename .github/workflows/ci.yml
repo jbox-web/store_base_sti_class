@@ -64,8 +64,6 @@ jobs:
           - 'head'
         rails:
           - activerecord_8.1
-          - activerecord_8.0
-          - activerecord_7.2
 
     env: # $BUNDLE_GEMFILE must be set at the job level, so it is set for all steps
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.rails }}.gemfile
