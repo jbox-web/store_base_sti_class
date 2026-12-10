@@ -38,6 +38,7 @@ jobs:
 
   rspec:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.ruby == 'head' }}
 
     services:
       postgres:
@@ -60,7 +61,7 @@ jobs:
           - '3.4'
           - '3.3'
           - '3.2'
-          # - 'head'
+          - 'head'
         rails:
           - activerecord_8.1
           - activerecord_8.0
