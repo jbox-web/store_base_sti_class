@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module TestHelper
-  # rubocop:disable Style/ZeroLengthPredicate
+  # rubocop:disable-next Style/ZeroLengthPredicate
   def assert_queries(num = 1, options = {}) # rubocop:disable Metrics/MethodLength
     ignore_none = options.fetch(:ignore_none) { num == :any }
     ActiveRecord::SQLCounter.clear_log
@@ -17,7 +17,6 @@ module TestHelper
       expect(the_log.size).to eq(num), mesg
     end
   end
-  # rubocop:enable Style/ZeroLengthPredicate
 
   def assert_no_queries(&block)
     assert_queries(0, ignore_none: true, &block)

@@ -2,7 +2,7 @@
 
 # the following is needed because ActiveRecord::TestCase uses ActiveRecord::SQLCounter, which is
 # not bundled as part of the gem
-# rubocop:disable Style/RedundantSelf
+# rubocop:disable-next Style/RedundantSelf
 module ActiveRecord
   class SQLCounter
     class << self
@@ -61,4 +61,3 @@ module ActiveRecord
 
   ActiveSupport::Notifications.subscribe('sql.active_record', SQLCounter.new)
 end
-# rubocop:enable Style/RedundantSelf
